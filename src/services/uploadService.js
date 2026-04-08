@@ -6,7 +6,7 @@ function extractResguardo(originalname) {
   return path.parse(originalname).name.trim();
 }
 
-// 🔥 AHORA YA NO BUSCA, RECIBE EL MATCH
+//  AHORA YA NO BUSCA, RECIBE EL MATCH
 async function uploadSingleFile(file, match, collectionName) {
   const noResguardo = extractResguardo(file.originalname);
 
@@ -45,7 +45,7 @@ async function uploadSingleFile(file, match, collectionName) {
     const db = mongoose.connection.db;
     const imagenesCollection = db.collection('imagenes');
 
-    // 🔥 VALIDAR SI YA EXISTE
+    //  VALIDAR SI YA EXISTE
     const existing = await imagenesCollection.findOne({
       noResguardo,
       collection: collectionName
@@ -54,11 +54,7 @@ async function uploadSingleFile(file, match, collectionName) {
     if (existing) {
       console.log(`[UPLOAD] Imagen existente → reemplazando`);
 
-      try {
-        await cloudinary.uploader.destroy(existing.public_id);
-      } catch (err) {
-        console.warn(`[UPLOAD] No se pudo eliminar anterior`, err.message);
-      }
+     
 
       await imagenesCollection.updateOne(
         { _id: existing._id },
@@ -130,7 +126,7 @@ async function uploadMultipleFiles(files, concurrency = 5) {
     for (const file of remainingFiles) {
       const noResguardo = extractResguardo(file.originalname);
 
-      // 🔥 NORMALIZAR INPUT
+      //  NORMALIZAR INPUT
       const cleanSearch = noResguardo.toUpperCase().trim();
 
       const match = await collection.findOne({
@@ -159,7 +155,7 @@ async function uploadMultipleFiles(files, concurrency = 5) {
       if (match) {
         console.log(`[UPLOAD] Match en ${colName}: ${noResguardo}`);
 
-        // 🔥 YA NO BUSCA OTRA VEZ
+        //  YA NO BUSCA OTRA VEZ
         const result = await uploadSingleFile(file, match, colName);
 
         results.push(result);
